@@ -1,7 +1,23 @@
+<div align="center">
+
 # Smart-Insertion-V
 
-Official training and inference code for
-**Smart-Insertion-V: Photorealistic Video Insertion via a Closed-Loop Feedback Dual-Stream Framework**
+**Photorealistic Video Insertion via a Closed-Loop Feedback Dual-Stream Framework**
+
+Xiao Cao, Yansong Qu, Xiangzhen Chang, Wen Xiao, Jiakui Hu, Heyuan Li, Jialun Liu, Zhiyong Huang, Xuelong Li
+
+SIGGRAPH Asia 2026
+
+[![arXiv](https://img.shields.io/badge/arXiv-2605.23891-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.23891)
+[![Stage-2 weights](https://img.shields.io/badge/Stage--2%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open)
+[![Stage-1 weights](https://img.shields.io/badge/Stage--1%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage1)
+[![Dataset](https://img.shields.io/badge/Dataset-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
+
+</div>
+
+Official training and inference code for the paper
+[Smart-Insertion-V: Photorealistic Video Insertion via a Closed-Loop Feedback Dual-Stream Framework](https://arxiv.org/abs/2605.23891)
 (SIGGRAPH Asia 2026).
 
 Smart-Insertion-V inserts the object shown in a reference image into a source video, following a text
@@ -15,11 +31,13 @@ This README covers, in order:
 2. [Inference](#inference) with the released stage-2 weights
 3. [Fine-tuning stage 2 from the stage-1 weights](#fine-tuning-stage-2-from-the-stage-1-weights)
 4. [Stage 1: pre-training](#stage-1-pre-training-optional) (optional, the checkpoint is released)
+5. [Citation](#citation)
 
 ## Released resources
 
-| Resource | Hugging Face link | Used for |
+| Resource | Link | Used for |
 | --- | --- | --- |
+| Paper | [arXiv:2605.23891](https://arxiv.org/abs/2605.23891) | Method and experiments |
 | Stage-2 weights, one epoch on the public dataset | [Massyzs/smart-insertion-v-stage2-open](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open) | Inference |
 | Stage-1 (pre-training) weights | [Massyzs/smart-insertion-v-stage1](https://huggingface.co/Massyzs/smart-insertion-v-stage1) | Starting point of stage-2 fine-tuning |
 | Smart-Insertion-V dataset | [Massyzs/smart-insertion-v-dataset](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset) | Training data of stage 2 |
@@ -372,6 +390,19 @@ files with `file_path` (absolute path), `text` and `dense_text`; the format is d
 | `videox_fun/models/wan_transformer3d_insertion_fast.py` | Faster, numerically equivalent copy of the stage-2 transformer file |
 | `videox_fun/` | Models, pipelines, datasets and utilities |
 | `config/wan2.1/wan_civitai.yaml` | Model config shared by all scripts |
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{cao2026smartinsertionv,
+  title   = {Smart-Insertion-V: Photorealistic Video Insertion via a Closed-Loop Feedback Dual-Stream Framework},
+  author  = {Cao, Xiao and Qu, Yansong and Chang, Xiangzhen and Xiao, Wen and Hu, Jiakui and Li, Heyuan and Liu, Jialun and Huang, Zhiyong and Li, Xuelong},
+  journal = {arXiv preprint arXiv:2605.23891},
+  year    = {2026}
+}
+```
 
 ## Acknowledgements
 
