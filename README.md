@@ -9,7 +9,7 @@ Xiao Cao, Yansong Qu, Xiangzhen Chang, Wen Xiao, Jiakui Hu, Heyuan Li, Jialun Li
 SIGGRAPH Asia 2026
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.23891-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.23891)
-[![Stage-2 weights](https://img.shields.io/badge/Stage--2%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open)
+[![Stage-2 weights](https://img.shields.io/badge/Stage--2%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)
 [![Stage-1 weights](https://img.shields.io/badge/Stage--1%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage1)
 [![Dataset](https://img.shields.io/badge/Dataset-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
@@ -38,13 +38,15 @@ This README covers, in order:
 | Resource | Link | Used for |
 | --- | --- | --- |
 | Paper | [arXiv:2605.23891](https://arxiv.org/abs/2605.23891) | Method and experiments |
-| Stage-2 weights, one epoch on the public dataset | [Massyzs/smart-insertion-v-stage2-open](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open) | Inference |
+| Stage-2 weights: final checkpoint, clips up to 121 frames | [Massyzs/smart-insertion-v-stage2-open2](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2) | Inference |
 | Stage-1 (pre-training) weights | [Massyzs/smart-insertion-v-stage1](https://huggingface.co/Massyzs/smart-insertion-v-stage1) | Starting point of stage-2 fine-tuning |
 | Smart-Insertion-V dataset | [Massyzs/smart-insertion-v-dataset](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset) | Training data of stage 2 |
 
-**Release policy.** Due to policy restrictions, the fine-tuned (stage-2) model used in the paper is not released.
-We release instead a stage-2 model trained on data quadruplets (`input_video`, `gt_video`, `ref_img`,
-`gt_ref_img`) built from the public Smart-Insertion-V dataset. We also release the stage-1 pre-training
+**Release policy.** Due to policy restrictions, the full fine-tuned (stage-2) model used in the paper is not
+released. We release instead a stage-2 model trained on data quadruplets (`input_video`, `gt_video`, `ref_img`,
+`gt_ref_img`) built from the public Smart-Insertion-V dataset, with clips of up to 121 frames
+([Massyzs/smart-insertion-v-stage2-open2](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)). It
+performs comparably to the model used in the paper. We also release the stage-1 pre-training
 checkpoint, which is the most compute-intensive part of training, together with the full training code and the
 dataset, so that stage 2 can be reproduced from the stage-1 checkpoint.
 
@@ -72,14 +74,14 @@ video. It needs three model directories and runs on a single GPU.
 ### 1. Download the models
 
 ```bash
-hf download Massyzs/smart-insertion-v-stage2-open --local-dir smart-insertion-v-stage2-open
+hf download Massyzs/smart-insertion-v-stage2-open2 --local-dir smart-insertion-v-stage2-open2
 hf download Wan-AI/Wan2.1-T2V-14B --local-dir Wan2.1-T2V-14B
 hf download Qwen/Qwen3-VL-8B-Instruct --local-dir Qwen3-VL-8B-Instruct
 ```
 
 | Directory | What is used from it |
 | --- | --- |
-| `smart-insertion-v-stage2-open` | The stage-2 transformer: `config.json` and `diffusion_pytorch_model.safetensors` (bf16, 28.9 GB) |
+| `smart-insertion-v-stage2-open2` | The stage-2 transformer: `config.json` and `diffusion_pytorch_model.safetensors` (bf16, 28.9 GB) |
 | `Wan2.1-T2V-14B` | The VAE (`Wan2.1_VAE.pth`), the T5 encoder (`models_t5_umt5-xxl-enc-bf16.pth`) and the tokenizer (`google/umt5-xxl`) |
 | `Qwen3-VL-8B-Instruct` | The vision-language guidance encoder |
 
@@ -97,7 +99,7 @@ Edit the configuration block at the top of `scripts/wan2.1/inference.py`:
 ```python
 # ==================== Model Paths ====================
 qwen_encoder_path             = "Qwen3-VL-8B-Instruct"
-transformer_path              = "smart-insertion-v-stage2-open"
+transformer_path              = "smart-insertion-v-stage2-open2"
 pretrained_model_name_or_path = "Wan2.1-T2V-14B"
 
 # ==================== Video Insertion Inputs ====================
@@ -130,8 +132,9 @@ Each sample gets its own folder under `./samples`, for example `./samples/000000
 Things to know:
 
 - **Clip length and resolution.** The first 33 frames of each source video are edited at 832x480 and saved at
-  16 fps, matching training. Shorter videos are padded by repeating the last frame. The frames and the reference
-  image are resized to 832x480 without cropping.
+  16 fps. Shorter videos are padded by repeating the last frame. The frames and the reference
+  image are resized to 832x480 without cropping. `stage2-open2` was also trained on 49-, 81- and 121-frame
+  clips, so `video_length` in the configuration block can be raised to any of these values (more memory and time).
 - **GPU.** The script uses GPU 0: `os.environ["CUDA_VISIBLE_DEVICES"] = "0"` at the top of the file overrides
   the environment variable, so edit that line to use another GPU.
 - **Memory.** Qwen3-VL stays on the GPU during denoising for the feedback loop, next to the 14B transformer.
@@ -160,7 +163,7 @@ can run side by side, one per GPU:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/wan2.1/infer_trainset.py \
-    --transformer_path smart-insertion-v-stage2-open \
+    --transformer_path smart-insertion-v-stage2-open2 \
     --pretrained_model_name_or_path Wan2.1-T2V-14B \
     --qwen_encoder_path Qwen3-VL-8B-Instruct \
     --samples_json samples.json \
@@ -180,8 +183,10 @@ Stage 2 fine-tunes all transformer parameters for insertion, starting from the s
 on the Smart-Insertion-V dataset: AdamW at a learning rate of 1e-5, 33-frame clips at 832x480, bf16 mixed
 precision and FSDP through `accelerate`.
 
-The released [stage-2 weights](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open) were trained this
-way with `scripts/wan2.1/finetune_fast.sh` for one full epoch: 45,546 optimizer steps over 728,718 samples.
+With `scripts/wan2.1/finetune_fast.sh`, one full epoch of this recipe is 45,546 optimizer steps over 728,718
+samples. The released [stage-2 weights](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2) were trained
+from the same stage-1 weights and dataset with variable-length clips of up to 121 frames; their recipe is described
+in the model card.
 
 The steps are:
 
