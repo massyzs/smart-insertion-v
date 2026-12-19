@@ -14,6 +14,11 @@ SIGGRAPH Asia 2026
 [![Dataset](https://img.shields.io/badge/Dataset-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
+[![New stage-2 checkpoint](https://img.shields.io/badge/%F0%9F%94%A5%20NEW-Stage--2%20ckpt%20trained%20on%20longer%20videos%20%28up%20to%20121%20frames%29-red?style=for-the-badge)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)
+
+**🔥 We trained stage 2 again on longer videos (up to 121 frames) with more data built from open-source videos.
+Welcome to try the [new stage-2 checkpoint](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)!**
+
 </div>
 
 Official training and inference code for the paper
