@@ -12,7 +12,7 @@ SIGGRAPH Asia 2026
 [![Stage-2 weights](https://img.shields.io/badge/Stage--2%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)
 [![Stage-1 weights](https://img.shields.io/badge/Stage--1%20weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Massyzs/smart-insertion-v-stage1)
 [![Dataset](https://img.shields.io/badge/Dataset-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Massyzs/smart-insertion-v-dataset)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 [![New stage-2 checkpoint](https://img.shields.io/badge/%F0%9F%94%A5%20NEW-Stage--2%20ckpt%20trained%20on%20longer%20videos%20%28up%20to%20121%20frames%29-red?style=for-the-badge)](https://huggingface.co/Massyzs/smart-insertion-v-stage2-open2)
 
@@ -421,4 +421,5 @@ This code builds on [VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun),
 
 ## License
 
-This project is released under the Apache 2.0 license. See [LICENSE](LICENSE).
+Original code of this project is released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+Third-party code (VideoX-Fun, Wan2.1, Qwen3-VL) keeps its original [Apache-2.0](LICENSE-APACHE-2.0) license; see [NOTICE](NOTICE).
